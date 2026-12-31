@@ -10,6 +10,7 @@
 	"message.craftableendportal.no_location": "未保存位置",
 	"message.craftableendportal.retargeted": "传送门目的地已设为 %s, %s, %s",
 	"message.craftableendportal.unsafe": "目的地不安全；传送门已关闭",
+	"message.craftableendportal.reset": "传送门目的地已重置",
 	"config.craftableendportal.title": "可合成末地传送门",
 	"config.craftableendportal.category": "常规",
 	"config.craftableendportal.max_portal_size": "传送门内部最大尺寸",

@@ -45,12 +45,30 @@ public class CraftableEndPortal implements ModInitializer {
 		});
 
 		UseBlockCallback.EVENT.register((player, level, hand, hitResult) -> {
-			if (!level.isClientSide() && player.getItemInHand(hand).is(Items.LAVA_BUCKET) && level instanceof ServerLevel serverLevel) {
-				BlockPos placePos = hitResult.getBlockPos().relative(hitResult.getDirection());
-				serverLevel.getServer().execute(() -> {
-					PortalManager.tryActivate(serverLevel, placePos);
-					PortalManager.tryActivate(serverLevel, hitResult.getBlockPos());
-				});
+			if (!player.getItemInHand(hand).is(Items.LAVA_BUCKET)) {
+				return InteractionResult.PASS;
+			}
+			BlockPos hitPos = hitResult.getBlockPos();
+			BlockPos placePos = hitPos.relative(hitResult.getDirection());
+			boolean portalTarget = level.getBlockState(hitPos).is(ModBlocks.CRAFTED_END_PORTAL)
+				|| level.getBlockState(placePos).is(ModBlocks.CRAFTED_END_PORTAL);
+			if (!portalTarget) {
+				if (!level.isClientSide() && level instanceof ServerLevel serverLevel) {
+					serverLevel.getServer().execute(() -> {
+						PortalManager.tryActivate(serverLevel, placePos);
+						PortalManager.tryActivate(serverLevel, hitPos);
+					});
+				}
+				return InteractionResult.PASS;
+			}
+			if (level.isClientSide()) {
+				return InteractionResult.SUCCESS;
+			}
+			if (level instanceof ServerLevel serverLevel) {
+				BlockPos target = level.getBlockState(hitPos).is(ModBlocks.CRAFTED_END_PORTAL) ? hitPos : placePos;
+				if (PortalManager.tryPlaceLavaIntoPortal(serverLevel, target, player, hand)) {
+					return InteractionResult.SUCCESS;
+				}
 			}
 			return InteractionResult.PASS;
 		});

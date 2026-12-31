@@ -10,6 +10,7 @@
 	"message.craftableendportal.no_location": "Brak zapisanej lokalizacji",
 	"message.craftableendportal.retargeted": "Ustawiono cel portalu na %s, %s, %s",
 	"message.craftableendportal.unsafe": "Cel jest niebezpieczny; portal się zapadł",
+	"message.craftableendportal.reset": "Zresetowano cel portalu",
 	"config.craftableendportal.title": "Wytwarzalny portal Endu",
 	"config.craftableendportal.category": "Ogólne",
 	"config.craftableendportal.max_portal_size": "Maksymalny rozmiar wnętrza portalu",

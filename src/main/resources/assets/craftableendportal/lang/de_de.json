@@ -10,6 +10,7 @@
 	"message.craftableendportal.no_location": "Kein Standort gespeichert",
 	"message.craftableendportal.retargeted": "Portalziel auf %s, %s, %s gesetzt",
 	"message.craftableendportal.unsafe": "Ziel ist unsicher; das Portal ist zusammengebrochen",
+	"message.craftableendportal.reset": "Portalziel zurückgesetzt",
 	"config.craftableendportal.title": "Fertigbares Endportal",
 	"config.craftableendportal.category": "Allgemein",
 	"config.craftableendportal.max_portal_size": "Maximale innere Portalgröße",

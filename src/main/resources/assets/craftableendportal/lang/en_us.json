@@ -10,6 +10,7 @@
 	"message.craftableendportal.no_location": "No location saved",
 	"message.craftableendportal.retargeted": "Portal destination set to %s, %s, %s",
 	"message.craftableendportal.unsafe": "Destination is unsafe; the portal collapsed",
+	"message.craftableendportal.reset": "Portal destination reset",
 	"config.craftableendportal.title": "Craftable End Portal",
 	"config.craftableendportal.category": "General",
 	"config.craftableendportal.max_portal_size": "Max portal interior size",

@@ -20,6 +20,8 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import org.jspecify.annotations.Nullable;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
@@ -51,8 +53,18 @@ public final class PortalManager {
 	}
 
 	public static void tryActivate(ServerLevel level, BlockPos pos) {
+		tryActivate(level, pos, null);
+	}
+
+	public static void tryActivate(ServerLevel level, BlockPos pos, @Nullable Player player) {
 		FluidState fluid = level.getFluidState(pos);
-		if (!fluid.is(FluidTags.LAVA) || !fluid.isSource()) {
+		boolean lavaSource = fluid.is(FluidTags.LAVA) && fluid.isSource();
+		if (!lavaSource) {
+			return;
+		}
+		boolean insideActive = isInsideActivePortal(level, pos);
+		if (LavaReset.shouldReset(lavaSource, insideActive)) {
+			resetWithLava(level, pos, player);
 			return;
 		}
 		Optional<PortalDetector.PortalMatch> match = PortalDetector.find(
@@ -66,6 +78,86 @@ public final class PortalManager {
 			return;
 		}
 		light(level, match.get());
+	}
+
+	public static boolean isInsideActivePortal(ServerLevel level, BlockPos pos) {
+		if (level.getBlockState(pos).is(ModBlocks.CRAFTED_END_PORTAL)) {
+			return true;
+		}
+		int range = CraftableEndPortalConfig.maxPortalSize() + 2;
+		BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos();
+		for (int dx = -range; dx <= range; dx++) {
+			for (int dy = -range; dy <= range; dy++) {
+				for (int dz = -range; dz <= range; dz++) {
+					cursor.set(pos.getX() + dx, pos.getY() + dy, pos.getZ() + dz);
+					if (!level.getBlockState(cursor).is(ModBlocks.CRAFTED_END_PORTAL)) {
+						continue;
+					}
+					BlockEntity blockEntity = level.getBlockEntity(cursor);
+					if (blockEntity instanceof CraftedEndPortalBlockEntity portal && !portal.min().equals(BlockPos.ZERO)) {
+						if (containsInterior(portal.min(), portal.max(), pos, level.getBlockState(cursor).getValue(CraftedEndPortalBlock.AXIS))) {
+							return true;
+						}
+					} else if (cursor.distManhattan(pos) <= 1) {
+						return true;
+					}
+				}
+			}
+		}
+		return false;
+	}
+
+	private static boolean containsInterior(BlockPos min, BlockPos max, BlockPos pos, Direction.Axis axis) {
+		return switch (axis) {
+			case Y -> pos.getY() == min.getY()
+				&& pos.getX() > min.getX() && pos.getX() < max.getX()
+				&& pos.getZ() > min.getZ() && pos.getZ() < max.getZ();
+			case Z -> pos.getZ() == min.getZ()
+				&& pos.getX() > min.getX() && pos.getX() < max.getX()
+				&& pos.getY() > min.getY() && pos.getY() < max.getY();
+			case X -> pos.getX() == min.getX()
+				&& pos.getZ() > min.getZ() && pos.getZ() < max.getZ()
+				&& pos.getY() > min.getY() && pos.getY() < max.getY();
+		};
+	}
+
+	private static void resetWithLava(ServerLevel level, BlockPos lavaPos, @Nullable Player player) {
+		level.playSound(null, lavaPos, SoundEvents.FIRE_EXTINGUISH, SoundSource.BLOCKS, 0.6F, 0.7F);
+		deactivateFromPortal(level, lavaPos);
+		if (!level.getFluidState(lavaPos).is(FluidTags.LAVA) || !level.getFluidState(lavaPos).isSource()) {
+			level.setBlock(lavaPos, Blocks.LAVA.defaultBlockState(), 3);
+		}
+		Optional<PortalDetector.PortalMatch> match = PortalDetector.find(
+			new LevelWorldView(level, false),
+			lavaPos.getX(),
+			lavaPos.getY(),
+			lavaPos.getZ(),
+			CraftableEndPortalConfig.maxPortalSize()
+		);
+		if (!LavaReset.shouldRelight(match.isPresent())) {
+			return;
+		}
+		light(level, match.get());
+		if (player instanceof ServerPlayer serverPlayer) {
+			serverPlayer.sendOverlayMessage(Component.translatable("message.craftableendportal.reset"));
+		}
+	}
+
+	public static boolean tryPlaceLavaIntoPortal(ServerLevel level, BlockPos pos, Player player, net.minecraft.world.InteractionHand hand) {
+		boolean portalCell = level.getBlockState(pos).is(ModBlocks.CRAFTED_END_PORTAL);
+		if (!portalCell && !isInsideActivePortal(level, pos)) {
+			return false;
+		}
+		if (!portalCell && !level.getBlockState(pos).isAir() && !level.getFluidState(pos).is(FluidTags.LAVA)) {
+			return false;
+		}
+		level.setBlock(pos, Blocks.LAVA.defaultBlockState(), 11);
+		level.playSound(player, pos, SoundEvents.BUCKET_EMPTY_LAVA, SoundSource.BLOCKS, 1.0F, 1.0F);
+		if (!player.hasInfiniteMaterials()) {
+			player.setItemInHand(hand, new ItemStack(net.minecraft.world.item.Items.BUCKET));
+		}
+		resetWithLava(level, pos, player);
+		return true;
 	}
 
 	private static void light(ServerLevel level, PortalDetector.PortalMatch match) {

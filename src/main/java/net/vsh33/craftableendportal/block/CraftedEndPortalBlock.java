@@ -99,7 +99,7 @@ public class CraftedEndPortalBlock extends BaseEntityBlock implements Portal {
 
 	@Override
 	protected boolean canBeReplaced(BlockState state, Fluid fluid) {
-		return false;
+		return fluid.is(net.minecraft.tags.FluidTags.LAVA);
 	}
 
 	@Override

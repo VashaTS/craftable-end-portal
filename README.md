@@ -47,8 +47,16 @@ Place a **lava source** anywhere in the interior of a complete, valid, otherwise
 
 The portal closes (portal blocks become air, lava is not returned) when:
 
-- any block is placed into the interior, or
+- any solid block is placed into the interior, or
 - any frame block of that portal is broken.
+
+Closing the portal clears any custom destination stored on its portal blocks.
+
+### Lava reset
+
+A lava bucket can be used on an active crafted portal, or lava can be placed into a portal cell. The portal blocks are removed, which clears the custom destination, and that lava source immediately relights the portal. The lava is consumed and the new portal blocks use the default destination, vanilla End spawn. The action bar shows “Portal destination reset”.
+
+If the frame is no longer valid, the portal stays closed and the lava remains. In survival, the lava bucket becomes an empty bucket, same as normal lava placement.
 
 ## Teleport
 
@@ -77,7 +85,7 @@ Stack size 1.
 
 Right-click a lit Crafted End Portal with a selector that has a saved location. That portal’s destination becomes the saved spot. The selector is not consumed. Vanilla End portals ignore the selector.
 
-A ring of End Rod and portal particles travels from you to the clicked portal over about half a second, a sound plays, and the action bar shows the coordinates. Destinations are stored on the portal block entities and survive server restarts.
+A green spiral vortex travels from your hand to the clicked portal, a sound plays, and the action bar shows the coordinates. Destinations are stored on the portal block entities and survive server restarts. Deactivating the portal clears that stored destination.
 
 ## Safety check
 

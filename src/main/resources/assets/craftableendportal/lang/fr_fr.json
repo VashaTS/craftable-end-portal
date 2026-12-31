@@ -10,6 +10,7 @@
 	"message.craftableendportal.no_location": "Aucun lieu enregistré",
 	"message.craftableendportal.retargeted": "Destination du portail définie sur %s, %s, %s",
 	"message.craftableendportal.unsafe": "La destination n'est pas sûre ; le portail s'est refermé",
+	"message.craftableendportal.reset": "Destination du portail réinitialisée",
 	"config.craftableendportal.title": "Portail de l'End fabricable",
 	"config.craftableendportal.category": "Général",
 	"config.craftableendportal.max_portal_size": "Taille intérieure maximale du portail",
