@@ -1,0 +1,19 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "equipment",
+	"pattern": [
+		"PEP",
+		"PDP",
+		" R "
+	],
+	"key": {
+		"P": "minecraft:purpur_block",
+		"E": "minecraft:ender_eye",
+		"D": "minecraft:diamond",
+		"R": "minecraft:end_rod"
+	},
+	"result": {
+		"id": "craftableendportal:end_location_selector",
+		"count": 1
+	}
+}

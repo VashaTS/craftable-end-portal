@@ -1,0 +1,18 @@
+{
+	"block.craftableendportal.crafted_end_portal_frame": "Crafted End Portal Frame",
+	"block.craftableendportal.crafted_end_portal": "Crafted End Portal",
+	"item.craftableendportal.end_location_selector": "End Location Selector",
+	"item.craftableendportal.end_location_selector.none": "No location saved",
+	"item.craftableendportal.end_location_selector.saved": "Saved: %s, %s, %s",
+	"itemgroup.craftableendportal.craftableendportal_group": "Craftable End Portal",
+	"message.craftableendportal.only_end": "Only works in The End",
+	"message.craftableendportal.saved": "Saved End location: %s, %s, %s",
+	"message.craftableendportal.no_location": "No location saved",
+	"message.craftableendportal.retargeted": "Portal destination set to %s, %s, %s",
+	"message.craftableendportal.unsafe": "Destination is unsafe; the portal collapsed",
+	"config.craftableendportal.title": "Craftable End Portal",
+	"config.craftableendportal.category": "General",
+	"config.craftableendportal.max_portal_size": "Max portal interior size",
+	"modmenu.nameTranslation.craftableendportal": "Craftable End Portal",
+	"modmenu.descriptionTranslation.craftableendportal": "Craft End portal frames, light custom portals with lava, and retarget them with an End Location Selector."
+}
