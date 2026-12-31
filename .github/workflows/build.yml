@@ -1,0 +1,44 @@
+name: build
+on: [pull_request, push]
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: checkout repository
+        uses: actions/checkout@v6
+      - name: validate gradle wrapper
+        uses: gradle/actions/wrapper-validation@v6
+      - name: setup jdk
+        uses: actions/setup-java@v5
+        with:
+          java-version: '25'
+          distribution: 'microsoft'
+      - name: make gradle wrapper executable
+        run: chmod +x ./gradlew
+      - name: build
+        run: ./gradlew build
+      - name: dedicated server startup
+        run: |
+          mkdir -p run
+          echo "eula=true" > run/eula.txt
+          set +e
+          timeout 180 ./gradlew runServer --no-daemon > /tmp/server.log 2>&1
+          status=$?
+          set -e
+          if ! grep -q "Done" /tmp/server.log; then
+            echo "Dedicated server did not finish startup"
+            tail -n 80 /tmp/server.log
+            exit 1
+          fi
+          if grep -E "craftableendportal|Crash|Exception" /tmp/server.log | grep -v "Loaded" | grep -i "crash\\|Failed to start\\|Could not execute entrypoint"; then
+            echo "Dedicated server reported a startup failure"
+            tail -n 80 /tmp/server.log
+            exit 1
+          fi
+          echo "Dedicated server reached Done (timeout exit ${status} is expected)"
+      - name: capture build artifacts
+        uses: actions/upload-artifact@v7
+        with:
+          name: Artifacts
+          path: build/libs/

@@ -1,0 +1,148 @@
+plugins {
+	id 'net.fabricmc.fabric-loom' version "${loom_version}"
+	id 'maven-publish'
+}
+
+version = project.version
+group = project.maven_group
+
+base {
+	archivesName = project.archives_base_name
+}
+
+repositories {
+	maven {
+		name = 'Shedaniel'
+		url = 'https://maven.shedaniel.me/'
+	}
+	maven {
+		name = 'Terraformers'
+		url = 'https://maven.terraformersmc.com/releases/'
+	}
+}
+
+loom {
+	splitEnvironmentSourceSets()
+
+	mods {
+		"craftableendportal" {
+			sourceSet sourceSets.main
+			sourceSet sourceSets.client
+		}
+	}
+
+	runs {
+		server {
+			runDir "run"
+		}
+	}
+}
+
+dependencies {
+	minecraft "com.mojang:minecraft:${project.minecraft_version}"
+	implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+
+	compileOnly "me.shedaniel.cloth:cloth-config-fabric:${project.cloth_config_version}"
+	compileOnly "com.terraformersmc:modmenu:${project.modmenu_version}"
+
+	testImplementation "org.junit.jupiter:junit-jupiter:5.12.2"
+	testRuntimeOnly "org.junit.platform:junit-platform-launcher"
+	testImplementation "com.google.code.gson:gson:2.13.1"
+}
+
+tasks.named("test") {
+	useJUnitPlatform()
+}
+
+processResources {
+	def version = project.version
+	inputs.property "version", version
+
+	filesMatching("fabric.mod.json") {
+		expand "version": version
+	}
+}
+
+tasks.withType(JavaCompile).configureEach {
+	it.options.release = 25
+}
+
+java {
+	withSourcesJar()
+	sourceCompatibility = JavaVersion.VERSION_25
+	targetCompatibility = JavaVersion.VERSION_25
+}
+
+jar {
+	def projectName = project.name
+	inputs.property "projectName", projectName
+
+	from("LICENSE") {
+		rename { "${it}_$projectName"}
+	}
+}
+
+publishing {
+	publications {
+		create("mavenJava", MavenPublication) {
+			from components.java
+		}
+	}
+	repositories {
+	}
+}
+
+def langDir = layout.projectDirectory.dir("src/main/resources/assets/craftableendportal/lang")
+def translationFiles = ["pl_pl.json", "zh_cn.json", "de_de.json", "fr_fr.json"]
+
+tasks.register("checkLangKeys") {
+	group = "verification"
+	description = "Fails if translation files do not have identical keys and placeholders as en_us.json."
+	def enFile = langDir.file("en_us.json")
+	inputs.file(enFile)
+	translationFiles.each { name ->
+		inputs.file(langDir.file(name))
+	}
+	doLast {
+		def slurper = new groovy.json.JsonSlurper()
+		def en = slurper.parse(enFile.asFile) as Map
+		def placeholderPattern = ~/%(?:\d+\$)?[a-zA-Z%]/
+		def failures = []
+		translationFiles.each { name ->
+			def translationFile = langDir.file(name).asFile
+			if (!translationFile.exists()) {
+				failures << "Missing language file: ${name}"
+				return
+			}
+			def translated = slurper.parse(translationFile) as Map
+			def missing = (en.keySet() - translated.keySet()).sort()
+			def extra = (translated.keySet() - en.keySet()).sort()
+			if (!missing.isEmpty() || !extra.isEmpty()) {
+				failures << "Language key mismatch between en_us.json and ${name}.\nMissing in ${name}: ${missing}\nExtra in ${name}: ${extra}"
+			}
+			en.each { key, value ->
+				if (!translated.containsKey(key)) {
+					return
+				}
+				def translatedValue = translated[key]
+				if (translatedValue == null || translatedValue.toString().trim().isEmpty()) {
+					failures << "Empty translation for ${key} in ${name}"
+				}
+				def enPlaceholders = (value.toString() =~ placeholderPattern).collect { it }.sort()
+				def translatedPlaceholders = (translatedValue.toString() =~ placeholderPattern).collect { it }.sort()
+				if (enPlaceholders != translatedPlaceholders) {
+					failures << "Placeholder mismatch for ${key} in ${name}: en_us=${enPlaceholders} ${name}=${translatedPlaceholders}"
+				}
+			}
+		}
+		if (!failures.isEmpty()) {
+			throw new GradleException(failures.join("\n"))
+		}
+		logger.lifecycle("Language keys match: ${en.size()} keys in en_us.json, ${translationFiles.join(', ')}")
+	}
+}
+
+tasks.named("check") {
+	dependsOn("checkLangKeys")
+}

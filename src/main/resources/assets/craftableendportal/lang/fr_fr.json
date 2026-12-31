@@ -1,0 +1,19 @@
+{
+	"block.craftableendportal.crafted_end_portal_frame": "Cadre de portail de l'End fabriqué",
+	"block.craftableendportal.crafted_end_portal": "Portail de l'End fabriqué",
+	"item.craftableendportal.end_location_selector": "Sélecteur de lieu de l'End",
+	"item.craftableendportal.end_location_selector.none": "Aucun lieu enregistré",
+	"item.craftableendportal.end_location_selector.saved": "Enregistré : %s, %s, %s",
+	"itemgroup.craftableendportal.craftableendportal_group": "Portail de l'End fabricable",
+	"message.craftableendportal.only_end": "Fonctionne uniquement dans l'End",
+	"message.craftableendportal.saved": "Lieu de l'End enregistré : %s, %s, %s",
+	"message.craftableendportal.no_location": "Aucun lieu enregistré",
+	"message.craftableendportal.retargeted": "Destination du portail définie sur %s, %s, %s",
+	"message.craftableendportal.unsafe": "La destination n'est pas sûre ; le portail s'est refermé",
+	"message.craftableendportal.reset": "Destination du portail réinitialisée",
+	"config.craftableendportal.title": "Portail de l'End fabricable",
+	"config.craftableendportal.category": "Général",
+	"config.craftableendportal.max_portal_size": "Taille intérieure maximale du portail",
+	"modmenu.nameTranslation.craftableendportal": "Portail de l'End fabricable",
+	"modmenu.descriptionTranslation.craftableendportal": "Fabriquez des cadres de portail de l'End, allumez des portails personnalisés avec de la lave et redirigez-les avec un sélecteur de lieu de l'End."
+}

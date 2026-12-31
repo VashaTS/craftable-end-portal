@@ -1,0 +1,35 @@
+{
+	"schemaVersion": 1,
+	"id": "craftableendportal",
+	"version": "${version}",
+	"name": "Craftable End Portal",
+	"description": "Craft End portal frames, light custom portals with lava, and retarget them with an End Location Selector.",
+	"authors": [
+		"VashaTS"
+	],
+	"contact": {},
+	"license": "CC0-1.0",
+	"icon": "assets/craftableendportal/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"net.vsh33.craftableendportal.CraftableEndPortal"
+		],
+		"client": [
+			"net.vsh33.craftableendportal.client.CraftableEndPortalClient"
+		],
+		"modmenu": [
+			"net.vsh33.craftableendportal.client.compat.ModMenuIntegration"
+		]
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.3",
+		"java": ">=25",
+		"fabric-api": "*"
+	},
+	"suggests": {
+		"cloth-config": "*",
+		"modmenu": "*"
+	}
+}

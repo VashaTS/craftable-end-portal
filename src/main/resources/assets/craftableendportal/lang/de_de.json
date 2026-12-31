@@ -1,0 +1,19 @@
+{
+	"block.craftableendportal.crafted_end_portal_frame": "Gefertigter Endportalrahmen",
+	"block.craftableendportal.crafted_end_portal": "Gefertigtes Endportal",
+	"item.craftableendportal.end_location_selector": "End-Standortwähler",
+	"item.craftableendportal.end_location_selector.none": "Kein Standort gespeichert",
+	"item.craftableendportal.end_location_selector.saved": "Gespeichert: %s, %s, %s",
+	"itemgroup.craftableendportal.craftableendportal_group": "Fertigbares Endportal",
+	"message.craftableendportal.only_end": "Funktioniert nur im Ende",
+	"message.craftableendportal.saved": "End-Standort gespeichert: %s, %s, %s",
+	"message.craftableendportal.no_location": "Kein Standort gespeichert",
+	"message.craftableendportal.retargeted": "Portalziel auf %s, %s, %s gesetzt",
+	"message.craftableendportal.unsafe": "Ziel ist unsicher; das Portal ist zusammengebrochen",
+	"message.craftableendportal.reset": "Portalziel zurückgesetzt",
+	"config.craftableendportal.title": "Fertigbares Endportal",
+	"config.craftableendportal.category": "Allgemein",
+	"config.craftableendportal.max_portal_size": "Maximale innere Portalgröße",
+	"modmenu.nameTranslation.craftableendportal": "Fertigbares Endportal",
+	"modmenu.descriptionTranslation.craftableendportal": "Fertige Endportalrahmen, entzünde eigene Portale mit Lava und richte sie mit einem End-Standortwähler neu aus."
+}

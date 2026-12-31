@@ -1,0 +1,19 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "misc",
+	"pattern": [
+		"RER",
+		"BCB",
+		"BBB"
+	],
+	"key": {
+		"R": "minecraft:end_rod",
+		"E": "minecraft:ender_eye",
+		"B": "minecraft:end_stone_bricks",
+		"C": "minecraft:end_crystal"
+	},
+	"result": {
+		"id": "craftableendportal:crafted_end_portal_frame",
+		"count": 1
+	}
+}

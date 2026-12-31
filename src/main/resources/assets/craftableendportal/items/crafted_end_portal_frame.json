@@ -1,0 +1,6 @@
+{
+	"model": {
+		"type": "minecraft:model",
+		"model": "craftableendportal:block/crafted_end_portal_frame"
+	}
+}

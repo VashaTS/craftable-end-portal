@@ -1,0 +1,36 @@
+{
+	"parent": "minecraft:recipes/root",
+	"criteria": {
+		"found_end_portal": {
+			"conditions": {
+				"player": {
+					"type": "minecraft:entity_properties",
+					"entity": "this",
+					"predicate": {
+						"minecraft:location": {
+							"structures": "minecraft:stronghold"
+						}
+					}
+				}
+			},
+			"trigger": "minecraft:location"
+		},
+		"has_the_recipe": {
+			"conditions": {
+				"recipes": "craftableendportal:crafted_end_portal_frame"
+			},
+			"trigger": "minecraft:recipe_unlocked"
+		}
+	},
+	"requirements": [
+		[
+			"has_the_recipe",
+			"found_end_portal"
+		]
+	],
+	"rewards": {
+		"recipes": [
+			"craftableendportal:crafted_end_portal_frame"
+		]
+	}
+}
