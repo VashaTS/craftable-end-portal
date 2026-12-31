@@ -55,6 +55,16 @@ public final class PortalDetector {
 			};
 		}
 
+		public boolean isFrame(int x, int y, int z) {
+			boolean[] found = {false};
+			forEachFrame((fx, fy, fz) -> {
+				if (fx == x && fy == y && fz == z) {
+					found[0] = true;
+				}
+			});
+			return found[0];
+		}
+
 		public boolean onPlane(int x, int y, int z) {
 			return switch (plane) {
 				case HORIZONTAL -> y == minY;

@@ -48,7 +48,9 @@ Place a **lava source** anywhere in the interior of a complete, valid, otherwise
 The portal closes (portal blocks become air, lava is not returned) when:
 
 - any solid block is placed into the interior, or
-- any frame block of that portal is broken.
+- any frame block that belongs to that portal is broken, corners included.
+
+Breaking a stray frame, or a frame from another unlit structure, does not close a nearby lit portal.
 
 Closing the portal clears any custom destination stored on its portal blocks.
 

@@ -98,8 +98,6 @@ public final class PortalManager {
 						if (containsInterior(portal.min(), portal.max(), pos, level.getBlockState(cursor).getValue(CraftedEndPortalBlock.AXIS))) {
 							return true;
 						}
-					} else if (cursor.distManhattan(pos) <= 1) {
-						return true;
 					}
 				}
 			}
@@ -202,17 +200,49 @@ public final class PortalManager {
 		}
 		int range = CraftableEndPortalConfig.maxPortalSize() + 2;
 		BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos();
+		Set<BlockPos> owners = new HashSet<>();
 		for (int dx = -range; dx <= range; dx++) {
 			for (int dy = -range; dy <= range; dy++) {
 				for (int dz = -range; dz <= range; dz++) {
 					cursor.set(origin.getX() + dx, origin.getY() + dy, origin.getZ() + dz);
-					if (level.getBlockState(cursor).is(ModBlocks.CRAFTED_END_PORTAL)) {
-						deactivateFromPortal(level, cursor.immutable());
-						return;
+					if (!level.getBlockState(cursor).is(ModBlocks.CRAFTED_END_PORTAL)) {
+						continue;
+					}
+					BlockEntity blockEntity = level.getBlockEntity(cursor);
+					if (!(blockEntity instanceof CraftedEndPortalBlockEntity portal) || portal.min().equals(BlockPos.ZERO)) {
+						continue;
+					}
+					char axis = axisChar(level.getBlockState(cursor).getValue(CraftedEndPortalBlock.AXIS));
+					if (PortalMembership.isFrameOf(
+						portal.min().getX(),
+						portal.min().getY(),
+						portal.min().getZ(),
+						portal.max().getX(),
+						portal.max().getY(),
+						portal.max().getZ(),
+						axis,
+						origin.getX(),
+						origin.getY(),
+						origin.getZ()
+					)) {
+						owners.add(cursor.immutable());
 					}
 				}
 			}
 		}
+		for (BlockPos owner : owners) {
+			if (level.getBlockState(owner).is(ModBlocks.CRAFTED_END_PORTAL)) {
+				deactivateFromPortal(level, owner);
+			}
+		}
+	}
+
+	private static char axisChar(Direction.Axis axis) {
+		return switch (axis) {
+			case X -> 'X';
+			case Y -> 'Y';
+			case Z -> 'Z';
+		};
 	}
 
 	public static void deactivateFromPortal(ServerLevel level, BlockPos start) {
