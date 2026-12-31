@@ -1,13 +1,13 @@
-# Craftable End Portal
+# Custom End Portals
 
-Fabric mod for Minecraft **26.3**. Craft your own End portal frames, light a custom portal with lava, travel to The End, and retarget a portal with an End Location Selector.
+Fabric mod for Minecraft **26.2**. The project name is Custom End Portals. Craft your own End portal frames, light a custom portal with lava, travel to The End, and retarget a portal with an End Location Selector.
 
 Vanilla End portal frames and vanilla End portals are unchanged.
 
 ## Requirements
 
-- Minecraft 26.3
-- Fabric Loader 0.20.1 or newer
+- Minecraft 26.2
+- Fabric Loader 0.19.5 or newer
 - Fabric API
 - Java 25
 

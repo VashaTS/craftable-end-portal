@@ -1,5 +1,6 @@
 package net.vsh33.craftableendportal.block;
 
+import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -32,9 +33,16 @@ public class CraftedEndPortalFrameBlock extends DirectionalBlock {
 	private static final VoxelShape SHAPE_WEST = Shapes.or(Block.box(3.0, 0.0, 0.0, 16.0, 16.0, 16.0), Block.box(0.0, 4.0, 4.0, 3.0, 12.0, 12.0));
 	private static final VoxelShape SHAPE_EAST = Shapes.or(Block.box(0.0, 0.0, 0.0, 13.0, 16.0, 16.0), Block.box(13.0, 4.0, 4.0, 16.0, 12.0, 12.0));
 
+	public static final MapCodec<CraftedEndPortalFrameBlock> CODEC = simpleCodec(CraftedEndPortalFrameBlock::new);
+
 	public CraftedEndPortalFrameBlock(BlockBehaviour.Properties properties) {
 		super(properties);
 		this.registerDefaultState(this.stateDefinition.any().setValue(FACING, Direction.UP));
+	}
+
+	@Override
+	protected MapCodec<? extends DirectionalBlock> codec() {
+		return CODEC;
 	}
 
 	@Override

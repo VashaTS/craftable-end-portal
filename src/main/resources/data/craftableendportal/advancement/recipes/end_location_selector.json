@@ -13,7 +13,7 @@
 		},
 		"has_the_recipe": {
 			"conditions": {
-				"recipes": "craftableendportal:end_location_selector"
+				"recipe": "craftableendportal:end_location_selector"
 			},
 			"trigger": "minecraft:recipe_unlocked"
 		}
