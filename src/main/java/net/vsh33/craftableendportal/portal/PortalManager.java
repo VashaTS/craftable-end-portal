@@ -10,6 +10,8 @@ import java.util.Queue;
 import java.util.Set;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.particles.DustColorTransitionOptions;
+import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
@@ -223,30 +225,52 @@ public final class PortalManager {
 		while (iterator.hasNext()) {
 			Wave wave = iterator.next();
 			wave.age++;
-			double t = Math.min(1.0, wave.age / 10.0);
-			Vec3 pos = wave.from.lerp(wave.to, t);
-			Vec3 dir = wave.to.subtract(wave.from);
-			Vec3 axis = dir.lengthSqr() < 1.0E-4 ? new Vec3(0.0, 1.0, 0.0) : dir.normalize();
-			Vec3 ortho = axis.cross(new Vec3(0.0, 1.0, 0.0));
-			if (ortho.lengthSqr() < 1.0E-4) {
-				ortho = axis.cross(new Vec3(1.0, 0.0, 0.0));
-			}
-			ortho = ortho.normalize();
-			Vec3 ortho2 = axis.cross(ortho).normalize();
-			double radius = 0.25 + t * 0.55;
-			for (int i = 0; i < 12; i++) {
-				double angle = (Math.PI * 2.0 * i) / 12.0;
-				Vec3 offset = ortho.scale(Math.cos(angle) * radius).add(ortho2.scale(Math.sin(angle) * radius));
-				wave.level.sendParticles(ParticleTypes.END_ROD, pos.x + offset.x, pos.y + offset.y, pos.z + offset.z, 1, 0.0, 0.0, 0.0, 0.0);
-				wave.level.sendParticles(ParticleTypes.PORTAL, pos.x + offset.x, pos.y + offset.y, pos.z + offset.z, 1, 0.0, 0.0, 0.0, 0.0);
-			}
-			if (wave.age >= 10) {
+			spawnVortexSlice(wave);
+			if (wave.age >= Wave.DURATION_TICKS) {
 				iterator.remove();
 			}
 		}
 	}
 
+	private static void spawnVortexSlice(Wave wave) {
+		Vec3 delta = wave.to.subtract(wave.from);
+		Vec3 axis = delta.lengthSqr() < 1.0E-4 ? new Vec3(0.0, 1.0, 0.0) : delta.normalize();
+		Vec3 ortho = axis.cross(new Vec3(0.0, 1.0, 0.0));
+		if (ortho.lengthSqr() < 1.0E-4) {
+			ortho = axis.cross(new Vec3(1.0, 0.0, 0.0));
+		}
+		ortho = ortho.normalize();
+		Vec3 ortho2 = axis.cross(ortho).normalize();
+
+		double head = Math.min(1.0, wave.age / (double) Wave.DURATION_TICKS);
+		DustParticleOptions green = new DustParticleOptions(0x33FF66, 1.15F);
+		DustColorTransitionOptions sparkle = new DustColorTransitionOptions(0x33FF66, 0xB6FFD0, 0.9F);
+
+		for (int trail = 0; trail < 4; trail++) {
+			double t = head - trail * 0.06;
+			if (t < 0.0) {
+				continue;
+			}
+			Vec3 center = wave.from.lerp(wave.to, t);
+			double radius = 0.08 + t * 1.22;
+			double spin = t * Math.PI * 6.0 + wave.age * 0.55;
+			for (int arm = 0; arm < 3; arm++) {
+				double angle = spin + arm * (Math.PI * 2.0 / 3.0);
+				Vec3 offset = ortho.scale(Math.cos(angle) * radius).add(ortho2.scale(Math.sin(angle) * radius));
+				double x = center.x + offset.x;
+				double y = center.y + offset.y;
+				double z = center.z + offset.z;
+				wave.level.sendParticles(green, x, y, z, 1, 0.0, 0.0, 0.0, 0.0);
+				if (trail == 0 && arm == 0) {
+					wave.level.sendParticles(sparkle, x, y, z, 1, 0.0, 0.0, 0.0, 0.0);
+					wave.level.sendParticles(ParticleTypes.HAPPY_VILLAGER, x, y, z, 1, 0.0, 0.0, 0.0, 0.0);
+				}
+			}
+		}
+	}
+
 	private static final class Wave {
+		private static final int DURATION_TICKS = 14;
 		private final ServerLevel level;
 		private final Vec3 from;
 		private final Vec3 to;
