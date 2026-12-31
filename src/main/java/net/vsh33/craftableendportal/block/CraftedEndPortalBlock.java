@@ -1,5 +1,6 @@
 package net.vsh33.craftableendportal.block;
 
+import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -36,9 +37,16 @@ public class CraftedEndPortalBlock extends BaseEntityBlock implements Portal {
 	private static final VoxelShape SHAPE_X = Block.box(6.0, 0.0, 0.0, 12.0, 16.0, 16.0);
 	private static final VoxelShape SHAPE_Z = Block.box(0.0, 0.0, 6.0, 16.0, 16.0, 12.0);
 
+	public static final MapCodec<CraftedEndPortalBlock> CODEC = simpleCodec(CraftedEndPortalBlock::new);
+
 	public CraftedEndPortalBlock(BlockBehaviour.Properties properties) {
 		super(properties);
 		this.registerDefaultState(this.stateDefinition.any().setValue(AXIS, Direction.Axis.Y));
+	}
+
+	@Override
+	protected MapCodec<? extends BaseEntityBlock> codec() {
+		return CODEC;
 	}
 
 	@Override

@@ -25,7 +25,7 @@ public final class ModBlocks {
 			.lightLevel(state -> 1)
 			.strength(40.0F, 1200.0F)
 			.requiresCorrectToolForDrops()
-			.pushReaction(PushReaction.PUSH_PULL),
+			.pushReaction(PushReaction.BLOCK),
 		true
 	);
 
@@ -40,7 +40,7 @@ public final class ModBlocks {
 			.lightLevel(state -> 15)
 			.strength(-1.0F, 3600000.0F)
 			.noLootTable()
-			.pushReaction(PushReaction.IMMOVEABLE),
+			.pushReaction(PushReaction.BLOCK),
 		false
 	);
 
