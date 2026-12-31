@@ -8,7 +8,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
@@ -21,7 +21,7 @@ public final class ModBlocks {
 		BlockBehaviour.Properties.of()
 			.mapColor(MapColor.COLOR_GREEN)
 			.instrument(net.minecraft.world.level.block.state.properties.NoteBlockInstrument.BASEDRUM)
-			.sound(SoundType.GLASS)
+			.sound(BlockSoundSets.GLASS)
 			.lightLevel(state -> 1)
 			.strength(40.0F, 1200.0F)
 			.requiresCorrectToolForDrops()

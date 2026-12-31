@@ -1,0 +1,11 @@
+{
+	"required": true,
+	"package": "net.vsh33.craftableendportal.client.mixin",
+	"compatibilityLevel": "JAVA_25",
+	"client": [
+		"BlockEntityRenderersMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}

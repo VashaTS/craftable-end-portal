@@ -2,8 +2,8 @@
 	"schemaVersion": 1,
 	"id": "craftableendportal",
 	"version": "${version}",
-	"name": "Craftable End Portal",
-	"description": "Craft End portal frames, light custom portals with lava, and retarget them with an End Location Selector.",
+	"name": "Custom End Portals",
+	"description": "Custom End Portals: craft End portal frames, light custom portals with lava, and retarget them with an End Location Selector.",
 	"authors": [
 		"VashaTS"
 	],
@@ -22,9 +22,15 @@
 			"net.vsh33.craftableendportal.client.compat.ModMenuIntegration"
 		]
 	},
+	"mixins": [
+		{
+			"config": "craftableendportal.client.mixins.json",
+			"environment": "client"
+		}
+	],
 	"depends": {
 		"fabricloader": ">=0.20.1",
-		"minecraft": "~26.3",
+		"minecraft": "~26.4",
 		"java": ">=25",
 		"fabric-api": "*"
 	},
