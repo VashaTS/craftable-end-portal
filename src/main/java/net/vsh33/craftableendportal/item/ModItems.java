@@ -15,6 +15,13 @@ public final class ModItems {
 		new Item.Properties().stacksTo(1)
 	);
 
+	/** Guide book: opens the illustrated Custom End Portals guidebook on right-click. */
+	public static final Item GUIDE_BOOK = register(
+		"guide_book",
+		GuideBookItem::new,
+		new Item.Properties().stacksTo(16)
+	);
+
 	private static Item register(String name, Function<Item.Properties, Item> factory, Item.Properties properties) {
 		ResourceKey<Item> key = ResourceKey.create(Registries.ITEM, CraftableEndPortal.id(name));
 		Item item = factory.apply(properties.setId(key));

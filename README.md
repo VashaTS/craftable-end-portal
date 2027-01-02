@@ -104,3 +104,11 @@ Crafted End Portal blocks have no item form, emit light level 15, and have no co
 ```
 
 `./gradlew check` also runs portal-shape unit tests and a language-key parity check across `en_us`, `pl_pl`, `zh_cn`, `de_de`, and `fr_fr`.
+
+## Guide book
+
+Since 1.1.0 the mod adds a **Custom End Portals Guide** book. Right-click it to open an illustrated guide with a contents page, clickable links, Home and Back buttons, and crafting grids drawn with real item icons. It covers the Crafted End Portal Frame, building a portal, lighting and closing it, the End Location Selector, destinations and the configuration.
+
+**Recipe** (shapeless, unlocked when you have an Eye of Ender): Book + Eye of Ender.
+
+The guide book is also in the Custom End Portals creative tab. It is translated into English, Polish, Simplified Chinese, German and French.
