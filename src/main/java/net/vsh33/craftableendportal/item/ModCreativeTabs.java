@@ -23,6 +23,7 @@ public final class ModCreativeTabs {
 		.displayItems((params, output) -> {
 			output.accept(ModBlocks.CRAFTED_END_PORTAL_FRAME.asItem());
 			output.accept(ModItems.END_LOCATION_SELECTOR);
+			output.accept(ModItems.GUIDE_BOOK);
 		})
 		.build();
 
