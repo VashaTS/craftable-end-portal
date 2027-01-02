@@ -36,6 +36,29 @@ loom {
 			runDir "run"
 		}
 	}
+
+	// Client game test (xvfb-run -a ./gradlew runClientGameTest): guide book clicks and screenshots.
+	// The test source set is not part of the release jar.
+	fabricApi {
+		configureTests {
+			createSourceSet = true
+			modId = "craftableendportal-test"
+			enableGameTests = true
+			enableClientGameTests = true
+			eula = true
+		}
+	}
+}
+
+// -PbookShots=dir: where the guide book client test writes its screenshots.
+// -PbookButton=n: mouse button sent for the clicks (default 1 = left button on 26.3+; use 0 on 26.2).
+tasks.matching { it.name == "runClientGameTest" }.configureEach {
+	if (project.findProperty("bookShots")) {
+		systemProperty "cep.bookShots", project.property("bookShots")
+	}
+	if (project.findProperty("bookButton")) {
+		systemProperty "cep.bookButton", project.property("bookButton")
+	}
 }
 
 dependencies {

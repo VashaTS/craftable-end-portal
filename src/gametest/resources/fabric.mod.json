@@ -1,0 +1,15 @@
+{
+	"schemaVersion": 1,
+	"id": "craftableendportal-test",
+	"version": "1.0.0",
+	"name": "Custom End Portals tests",
+	"environment": "*",
+	"entrypoints": {
+		"fabric-client-gametest": [
+			"net.vsh33.craftableendportal.test.GuideBookClientTest"
+		]
+	},
+	"depends": {
+		"craftableendportal": "*"
+	}
+}
